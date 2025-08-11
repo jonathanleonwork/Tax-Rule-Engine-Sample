@@ -1,0 +1,57 @@
+{
+  "name": "basic_tax_residency",
+  "country": "US",
+  "meta": {
+    "description": "Days-of-presence test"
+  },
+  "condition_tree": {
+    "op": "AND",
+    "children": [
+      {
+        "leaf": {
+          "fn": "gte",
+          "args": [
+            {
+              "var": "days_in_us"
+            },
+            183
+          ]
+        }
+      },
+      {
+        "leaf": {
+          "fn": "not_in_list",
+          "args": [
+            {
+              "var": "visa_type"
+            },
+            [
+              "A",
+              "G",
+              "F1"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "chain": [
+    {
+      "fn": "rate",
+      "args": [
+        {
+          "var": "taxable_income"
+        },
+        0.22
+      ]
+    },
+    {
+      "fn": "deduct",
+      "args": [
+        {
+          "var": "filing_status"
+        }
+      ]
+    }
+  ]
+}
